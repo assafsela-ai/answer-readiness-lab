@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test whether a web page answers real customer questions. Inspect the evidence, try a content fix, and recheck the result.">
+  <meta name="theme-color" content="#18291f">
+  <meta property="og:title" content="Answer Readiness Lab">
+  <meta property="og:description" content="A hands-on AEO and GEO demo. Check customer questions against source text and test a fix.">
+  <link rel="canonical" href="https://assafsela-ai.github.io/answer-readiness-lab/">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+  <title>Answer Readiness Lab</title>
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to the lab</a>
+  <header class="masthead">
+    <nav class="shell topbar" aria-label="Main">
+      <a class="brand" href="./"><span class="glyph" aria-hidden="true">[a]</span> Answer Readiness Lab</a>
+      <div class="nav-links">
+        <a href="#your-page">Check your page</a>
+        <a href="https://github.com/assafsela-ai/answer-readiness-lab">GitHub</a>
+      </div>
+    </nav>
+    <div class="shell intro">
+      <div>
+        <h1>Can your page<br> answer the question?</h1>
+        <p>Find the supporting text, try a fix, and check again.</p>
+      </div>
+      <div class="intro-note">
+        <strong>AEO / GEO</strong>
+        <p>Practice with a fictional software site. The lab runs in your browser without an API key.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="lab-bar">
+        <div>
+          <p class="eyebrow">Sample site · Forma Workspace</p>
+          <h2 id="demo-title">Question lab</h2>
+        </div>
+        <div class="lab-tools">
+          <span id="tally" class="tally"></span>
+          <button id="reset" class="quiet" type="button" disabled>Reset sample</button>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to use the interactive lab.</p></noscript>
+      <div class="workspace">
+        <aside class="question-rail" aria-labelledby="question-title">
+          <h3 id="question-title">Customer questions</h3>
+          <ul id="questions"></ul>
+          <a class="evidence-jump" href="#source-title">View selected evidence</a>
+        </aside>
+        <div class="review">
+          <article class="source" aria-labelledby="source-title">
+            <div class="panel-heading">
+              <h3 id="source-title">Page evidence</h3>
+              <span id="page-path" class="path"></span>
+            </div>
+            <div id="page"></div>
+            <div id="elsewhere" hidden></div>
+          </article>
+          <section class="result" aria-labelledby="result-title">
+            <div class="panel-heading"><h3 id="result-title">Readiness check</h3></div>
+            <div class="result-body">
+              <p id="status" class="badge"></p>
+              <h4 id="selected-question" tabindex="-1"></h4>
+              <p id="finding"></p>
+              <h5>Recommendation</h5>
+              <p id="advice"></p>
+              <div id="proposal" hidden>
+                <p id="proposal-label" class="eyebrow">Proposed answer</p>
+                <blockquote id="proposed-text"></blockquote>
+              </div>
+              <button id="apply" class="primary" type="button">Apply fix &amp; recheck</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="method">The sample checks for preselected facts in each passage. Search ranking and live AI citations require separate measurements.</p>
+      <p id="sample-announcement" class="sr-only" role="status"></p>
+    </section>
+
+    <section id="your-page" class="own-section" aria-labelledby="own-title">
+      <div class="own-intro">
+        <h2 id="own-title">Check your own page</h2>
+        <p>Paste visible text and ask a customer question. The lab finds passages with matching words and phrases. Review each passage to decide if it answers the question.</p>
+      </div>
+      <form id="own-form">
+        <label for="question">Customer question</label>
+        <input id="question" required maxlength="240" dir="auto" placeholder="How long does standard shipping take?">
+        <label for="text">Page text</label>
+        <p class="help" id="text-help">Use a blank line between passages.</p>
+        <textarea id="text" required maxlength="30000" rows="6" dir="auto" aria-describedby="text-help"></textarea>
+        <label for="phrases">Expected phrases <span class="help">(optional)</span></label>
+        <p class="help" id="phrases-help">One phrase per line, such as “3 to 5 business days”.</p>
+        <textarea id="phrases" maxlength="1000" rows="2" dir="auto" aria-describedby="phrases-help"></textarea>
+        <button class="primary" type="submit">Find evidence</button>
+        <p id="own-message" role="status"></p>
+        <div id="own-results" hidden></div>
+      </form>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a href="https://github.com/assafsela-ai/answer-readiness-lab/tree/main/skills/answer-readiness-lab">Skill for Codex and Claude</a>
+    <a href="https://github.com/assafsela-ai/Skills">Skills catalog</a>
+  </footer>
+</body>
+</html>
