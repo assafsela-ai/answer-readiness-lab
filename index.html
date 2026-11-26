@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.openai.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="An interactive AEO and GEO content audit. Check whether a web page answers customer questions, inspect the evidence, and test a fix.">
   <meta name="theme-color" content="#18291f">
   <meta property="og:title" content="Answer Readiness Lab | AEO &amp; GEO Content Audit">
@@ -11,6 +12,7 @@
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./url-audit-ui.mjs"></script>
   <title>Answer Readiness Lab | AEO &amp; GEO Content Audit</title>
 </head>
 <body>
@@ -19,7 +21,8 @@
     <nav class="shell topbar" aria-label="Main">
       <a class="brand" href="./"><span class="glyph" aria-hidden="true">[a]</span> Answer Readiness Lab</a>
       <div class="nav-links">
-        <a href="#your-page">Check your page</a>
+        <a href="#url-audit">Audit a URL</a>
+        <a href="#your-page">Paste text</a>
         <a href="https://github.com/assafsela-ai/answer-readiness-lab">GitHub</a>
       </div>
     </nav>
@@ -29,8 +32,9 @@
         <p>Audit your web content for AEO and GEO. Find the evidence, try a fix, and check again.</p>
       </div>
       <div class="intro-note">
-        <strong>Interactive demo</strong>
-        <p>Practice with a fictional software site. The lab runs in your browser without an API key.</p>
+        <strong>Try the sample or audit a live page</strong>
+        <p>Use the sample without a key. For a live audit, enter a public URL and use your own OpenAI API key.</p>
+        <a class="intro-link" href="#url-audit">Audit a URL</a>
       </div>
     </div>
   </header>
@@ -82,6 +86,38 @@
       </div>
       <p class="method">The sample checks for preselected facts in each passage. Search ranking and live AI citations require separate measurements.</p>
       <p id="sample-announcement" class="sr-only" role="status"></p>
+    </section>
+
+    <section id="url-audit" class="own-section" aria-labelledby="url-audit-title">
+      <div class="own-intro">
+        <p class="eyebrow">Live AEO / GEO audit</p>
+        <h2 id="url-audit-title">Audit a public URL</h2>
+        <p>Get examples from the page and prioritized improvements for direct answers, supporting facts, and source clarity.</p>
+      </div>
+      <form id="url-form" autocomplete="off" aria-describedby="url-privacy">
+        <label for="audit-url">Page URL</label>
+        <input id="audit-url" type="url" inputmode="url" required maxlength="2048" placeholder="https://example.com/pricing" spellcheck="false">
+        <div class="audit-fields">
+          <div>
+            <label for="audit-model">OpenAI model</label>
+            <select id="audit-model">
+              <option value="gpt-6.1-terra">GPT-6.1 Terra</option>
+              <option value="gpt-6.2-sol">GPT-6.2 Sol</option>
+            </select>
+          </div>
+          <div>
+            <label for="audit-key">OpenAI API key</label>
+            <input id="audit-key" type="password" required autocomplete="off" spellcheck="false" maxlength="512" aria-describedby="url-privacy">
+          </div>
+        </div>
+        <p class="help" id="url-privacy">Your browser sends the key directly to OpenAI and clears the field when you submit. Use a restricted project key. OpenAI may bill your project.</p>
+        <div class="audit-actions">
+          <button class="primary" id="audit-submit" type="submit">Run URL audit</button>
+          <button class="quiet" id="audit-cancel" type="button" hidden>Cancel</button>
+        </div>
+        <p id="audit-message" role="status"></p>
+      </form>
+      <div id="audit-results" class="audit-results" aria-labelledby="audit-result-title" hidden></div>
     </section>
 
     <section id="your-page" class="own-section" aria-labelledby="own-title">

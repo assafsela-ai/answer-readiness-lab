@@ -11,7 +11,15 @@ Answer Readiness Lab is a content audit for **AEO (Answer Engine Optimization)**
 3. Select **Apply fix & recheck** to add an answer to the sample page and run the same check again. Apply all three fixes to move the sample from three to six direct matches.
 4. Open **Check your own page** to paste text and find candidate evidence for a new question. Add expected phrases if you have already confirmed the facts.
 
-The demo runs in the browser with no account, API key, server, or analytics. Pasted text stays in the current page session. The sample uses predefined fact phrases. For your own text, it shows possible evidence based on word and phrase matches. Review the returned text for meaning, including qualifiers and exceptions. Search ranking and live AI citations require separate measurements.
+The sample and pasted-text check run in the browser without an account or API key. Pasted text stays in the current page session. The sample uses predefined fact phrases. The pasted-text check shows possible evidence based on word and phrase matches. Review the returned text for meaning, including qualifiers and exceptions.
+
+## Audit a public URL
+
+Open **Audit a URL**, enter the exact address of a public web page, choose **GPT-6.1 Terra** or **GPT-6.2 Sol**, and enter an OpenAI project API key with access to the Responses API, the selected model, and web search. The audit returns examples from the page, prioritized AEO and GEO recommendations, and draft wording where the source supports it.
+
+The browser sends the key directly to OpenAI and clears the field on submit. The site does not store the key, and it is never part of the model prompt. Use a restricted project key and review its usage limits. OpenAI may charge the project for model and web search usage.
+
+OpenAI web search may have access to excerpts only, or may be unable to open a page. The report labels excerpt-only coverage. If the exact page cannot be verified, use its canonical URL or paste its visible text into the browser check. Readiness findings cover the content available to the audit. Search rankings, indexing, and actual AI citations require separate measurements.
 
 ## Use the skill in Codex or Claude Code
 
