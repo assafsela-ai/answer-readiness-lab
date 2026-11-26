@@ -2,7 +2,7 @@
 
 [Open the interactive demo](https://assafsela-ai.github.io/answer-readiness-lab/) · [Read the Agent Skill](skills/answer-readiness-lab/SKILL.md)
 
-Check whether a page answers the questions its readers ask. Find the source text, try a suggested fix, and see which facts the page now contains.
+Answer Readiness Lab is a content audit for **AEO (Answer Engine Optimization)** and **GEO (Generative Engine Optimization)**. It checks whether a page gives clear, source-backed answers to customer questions. Find the supporting text, try a suggested fix, and check again.
 
 ## Interactive demo
 

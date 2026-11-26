@@ -1,6 +1,6 @@
 ---
 name: answer-readiness-lab
-description: Check whether a specific public web page, local draft, or pasted text answers customer questions with clear, source-backed passages. Use for AEO and GEO content reviews, SEO answer gaps, and before-and-after checks of revisions. Returns exact evidence, practical edits, and a way to recheck them.
+description: Audit content for AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization). Check whether a public web page, local draft, or pasted text gives clear, source-backed answers to customer questions. Use for SEO content gaps and before-and-after reviews. Find gaps, quote evidence, and propose edits.
 ---
 
 # Answer Readiness Lab
