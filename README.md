@@ -15,9 +15,11 @@ The sample and pasted-text check run in the browser without an account or API ke
 
 ## Audit a public URL
 
-Open **Audit a URL**, enter the exact address of a public web page, choose **GPT-6.1 Terra** or **GPT-6.2 Sol**, and enter an OpenAI project API key with access to the Responses API, the selected model, and web search. The audit returns examples from the page, prioritized AEO and GEO recommendations, and draft wording where the source supports it.
+Open **Audit a URL**, enter the exact address of a public web page, and choose **GPT-6 Luna**, **GPT-6.1 Terra**, or **GPT-6.2 Sol**. Enter an OpenAI project API key with access to the Responses API, the selected model, and web search. The audit returns examples from the page, prioritized AEO and GEO recommendations, and draft wording where the source supports it.
 
 The browser sends the key directly to OpenAI and clears the field on submit. The site does not store the key, and it is never part of the model prompt. Use a restricted project key and review its usage limits. OpenAI may charge the project for model and web search usage.
+
+If the audit shows `model_not_found`, the selected model is unavailable to that API project. Try another model your key can access or ask a project owner to check [Limits and model usage](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform).
 
 OpenAI web search may have access to excerpts only, or may be unable to open a page. The report labels excerpt-only coverage. If the exact page cannot be verified, use its canonical URL or paste its visible text into the browser check. Readiness findings cover the content available to the audit. Search rankings, indexing, and actual AI citations require separate measurements.
 

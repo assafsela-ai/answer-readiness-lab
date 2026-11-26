@@ -1,5 +1,5 @@
 const endpoint = "https://api.openai.com/v1/responses";
-const models = new Set(["gpt-6.1-terra", "gpt-6.2-sol"]);
+const models = new Set(["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]);
 const text = { type: "string" };
 
 const auditSchema = {
@@ -100,12 +100,42 @@ function reportFrom(response, url) {
   return { ...report, findings, coverage: opened ? report.coverage : "partial" };
 }
 
-function apiError(status, code) {
-  if (status === 401) return "OpenAI rejected the API key. Check the key and try again.";
-  if ([403, 404].includes(status) || code === "model_not_found") return "Your OpenAI project could not access this model or web search. Check its permissions or choose the other model.";
-  if (status === 429) return "Your OpenAI project reached its rate or spending limit. Check the project’s usage and try again.";
-  if (status === 400) return "OpenAI rejected this audit request. Check the page URL or try the other model.";
-  return "OpenAI could not complete the audit. Try again later.";
+const projectGuide = "https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform";
+
+class OpenAIRequestError extends Error {
+  constructor(message, response, code, help) {
+    super(message);
+    this.status = response.status;
+    this.code = /^[a-z][a-z0-9_]{1,63}$/.test(code ?? "") ? code : "";
+    const requestId = response.headers.get("x-request-id");
+    this.requestId = /^req_[A-Za-z0-9]{8,128}$/.test(requestId ?? "") ? requestId : "";
+    this.help = help;
+  }
+}
+
+function apiError(response, providerError, model) {
+  const { status } = response;
+  const { code, message = "" } = providerError ?? {};
+  const fail = (detail, help) => new OpenAIRequestError(detail, response, code, help);
+
+  if (code === "model_not_found") {
+    return fail(`Your OpenAI project does not have access to ${model}. Choose a model available to your project or ask its owner to enable this model under Limits → Model usage.`, projectGuide);
+  }
+  if (code === "unsupported_country_region_territory" || (status === 403 && /country, region, or territory.*not supported/i.test(message))) {
+    return fail("OpenAI blocked this request based on the connection’s country or region.", "https://developers.openai.com/api/docs/supported-countries");
+  }
+  if ([400, 403].includes(status) && /verification_required|verify (your|the) organization|organization must be verified/i.test(`${code ?? ""} ${message}`)) {
+    return fail("OpenAI requires organization verification for this request.", "https://help.openai.com/en/articles/10910291-api-organization-verification/");
+  }
+  if ([401, 403].includes(status) && /missing_scopes?|insufficient_permissions?|missing scopes|insufficient permissions/i.test(`${code ?? ""} ${message}`)) {
+    return fail("This API key lacks permission to create Responses. Use a key with write access to Responses or ask the project owner to update its permissions.", projectGuide);
+  }
+  if (status === 401) return fail("OpenAI rejected the API key. Check the key and try again.");
+  if (status === 403) return fail("OpenAI denied the request. Check the project’s model access and the key’s permissions.", projectGuide);
+  if (status === 404) return fail("OpenAI could not find the requested model or resource. Check the project’s model access.", projectGuide);
+  if (status === 429) return fail("Your OpenAI project reached its rate or spending limit. Check the project’s usage and try again.");
+  if (status === 400) return fail("OpenAI rejected this audit request. Check the page URL or try another available model.");
+  return fail("OpenAI could not complete the audit. Try again later.");
 }
 
 export async function auditUrl({ url, key, model, signal }) {
@@ -139,7 +169,7 @@ export async function auditUrl({ url, key, model, signal }) {
     throw new Error("The browser could not reach OpenAI. Check your connection and try again.");
   }
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(apiError(response.status, data?.error?.code));
+  if (!response.ok) throw apiError(response, data?.error, model);
   if (!data || data.error) throw new Error("OpenAI could not complete the audit. Try again later.");
   return reportFrom(data, url);
 }

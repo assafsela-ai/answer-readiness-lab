@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
-  <script type="module" src="./url-audit-ui.mjs"></script>
+  <script type="module" src="./url-audit-ui.mjs?v=model-access"></script>
   <title>Answer Readiness Lab | AEO &amp; GEO Content Audit</title>
 </head>
 <body>
@@ -101,6 +101,7 @@
           <div>
             <label for="audit-model">OpenAI model</label>
             <select id="audit-model">
+              <option value="gpt-6-luna">GPT-6 Luna</option>
               <option value="gpt-6.1-terra">GPT-6.1 Terra</option>
               <option value="gpt-6.2-sol">GPT-6.2 Sol</option>
             </select>
@@ -116,6 +117,7 @@
           <button class="quiet" id="audit-cancel" type="button" hidden>Cancel</button>
         </div>
         <p id="audit-message" role="status"></p>
+        <div id="audit-error-detail" hidden></div>
       </form>
       <div id="audit-results" class="audit-results" aria-labelledby="audit-result-title" hidden></div>
     </section>

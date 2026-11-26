@@ -1,4 +1,4 @@
-import { auditUrl, publicPageUrl } from "./url-audit.mjs";
+import { auditUrl, publicPageUrl } from "./url-audit.mjs?v=model-access";
 
 const form = document.querySelector("#url-form");
 const urlInput = document.querySelector("#audit-url");
@@ -7,6 +7,7 @@ const modelInput = document.querySelector("#audit-model");
 const submit = document.querySelector("#audit-submit");
 const cancel = document.querySelector("#audit-cancel");
 const message = document.querySelector("#audit-message");
+const errorDetail = document.querySelector("#audit-error-detail");
 const results = document.querySelector("#audit-results");
 let controller;
 
@@ -64,6 +65,21 @@ function render(report, url, modelName) {
   return title;
 }
 
+function renderError(error) {
+  message.textContent = error.message;
+  if (!error.status) return;
+  const details = [`HTTP ${error.status}`, error.code, error.requestId].filter(Boolean);
+  errorDetail.append(node("p", details.join(" · "), "help"));
+  if (error.help) {
+    const help = node("a", "OpenAI guidance", "audit-source");
+    help.href = error.help;
+    help.target = "_blank";
+    help.rel = "noopener noreferrer";
+    errorDetail.append(help);
+  }
+  errorDetail.hidden = false;
+}
+
 urlInput.addEventListener("input", () => urlInput.setCustomValidity(""));
 keyInput.addEventListener("input", () => keyInput.setCustomValidity(""));
 cancel.addEventListener("click", () => controller?.abort("cancelled"));
@@ -88,6 +104,8 @@ form.addEventListener("submit", async (event) => {
   keyInput.value = "";
   results.replaceChildren();
   results.hidden = true;
+  errorDetail.replaceChildren();
+  errorDetail.hidden = true;
   submit.disabled = true;
   cancel.hidden = false;
   message.textContent = "Opening the page and checking its content…";
@@ -103,7 +121,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     if (signal.reason === "timeout") message.textContent = "The audit took too long. Try again.";
     else if (signal.aborted) message.textContent = "Audit cancelled.";
-    else message.textContent = error.message;
+    else renderError(error);
   } finally {
     clearTimeout(timeout);
     controller = undefined;
